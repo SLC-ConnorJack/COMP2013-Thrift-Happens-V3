@@ -8,6 +8,7 @@ import ClothesItem from "./models/clothesItem";
 import User from "./models/user";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { authenticateUser, requireAdmin } from "./middleware/authMiddleware";
 import { request } from "node:http";
 
 const server: Express = express();
@@ -44,7 +45,7 @@ server.get("/data", async (request, response) => {
   }
 });
 
-server.post("/data", async (request, response) => {
+server.post("/data", authenticateUser, requireAdmin,  async (request, response) => {
   const {
     id,
     name,
@@ -82,7 +83,7 @@ server.post("/data", async (request, response) => {
   }
 });
 
-server.delete("/data/:id", async (request, response) => {
+server.delete("/data/:id", authenticateUser, requireAdmin, async (request, response) => {
   const id = Number(request.params.id);
   try {
     const deletedItem = await ClothesItem.findOneAndDelete({ id });
@@ -100,7 +101,7 @@ server.delete("/data/:id", async (request, response) => {
   }
 });
 
-server.patch("/data/:id", async (request, response) => {
+server.patch("/data/:id", authenticateUser, requireAdmin, async (request, response) => {
   const id = Number(request.params.id);
   const { clothesArticle } = request.body;
   try {
