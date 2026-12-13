@@ -5,6 +5,7 @@ import NavBar from "./NavBar";
 import CheckoutContainer from "./CheckoutContainer";
 import axios from "axios";
 import FormComponent from "./FormComponent";
+import getAuthHeader from "../utils/getAuthHeaders";
 
 // interface ThriftHappensAppProps {
 //   products: ClothingProduct[];
@@ -141,7 +142,7 @@ export default function ThriftHappensApp() {
           .post("http://localhost:3000/data", {
             ...clothesArticle,
             id: newId,
-          })
+          }, getAuthHeader())
           .then((response) => setResponseMessage(response.data.message));
       } catch (error) {
         console.log(error);
@@ -153,7 +154,7 @@ export default function ThriftHappensApp() {
         await axios
           .patch(`http://localhost:3000/data/${clothesArticle.id}`, {
             clothesArticle,
-          })
+          }, getAuthHeader())
           .then((response) => setResponseMessage(response.data.message));
       } catch (error) {
         console.log(error);
@@ -271,7 +272,7 @@ export default function ThriftHappensApp() {
   async function handleDeleteClothesItem(id: number) {
     try {
       await axios
-        .delete(`http://localhost:3000/data/${id}`)
+        .delete(`http://localhost:3000/data/${id}`, getAuthHeader())
         .then((response) => setResponseMessage(response.data.message))
         .then(() => getProductsFromDB());
     } catch (error) {
