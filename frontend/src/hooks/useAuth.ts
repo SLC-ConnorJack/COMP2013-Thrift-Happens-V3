@@ -29,7 +29,7 @@ export default function useAuth() {
 
   const handleLogout = () => {
     // Remove the saved token and replace the current browser history entry.
-    Cookies.remove("jwt-authorization");
+    Cookies.remove("jwt-authentication");
     navigate("/login", { replace: true });
   };
 
