@@ -1,15 +1,17 @@
 import type { ChangeEvent, SubmitEvent } from "react";
 import type { ClothingProduct } from "../data/data";
+export type CardMode = "public" | "admin" | "customer";
 
 export interface ItemsContainerProps {
   products: ClothingProduct[];
-  itemsQuantity: ItemsQuantity[];
-  handleAdjustQuantityCounter: (
+  mode: CardMode;
+  itemsQuantity?: ItemsQuantity[];
+  handleAdjustQuantityCounter?: (
     id: number,
     delta: number,
     quantity: number,
   ) => void;
-  handleAddToCheckout: (
+  handleAddToCheckout?: (
     id: number,
     image: string,
     name: string,
@@ -17,8 +19,8 @@ export interface ItemsContainerProps {
     userQuantity: number,
     price: number,
   ) => void;
-  handleDeleteClothesItem: (id: number) => void;
-  handleEditClothesItem: (id: number) => void;
+  handleDeleteClothesItem?: (id: number) => void;
+  handleEditClothesItem?: (id: number) => void;
 }
 
 export interface ItemsQuantity {

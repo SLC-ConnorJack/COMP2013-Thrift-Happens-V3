@@ -1,14 +1,16 @@
 import type { ClothingProduct } from "../data/data";
+import type { CardMode } from "../types/appTypes";
 import AdjustQuantityCounter from "./AdjustQuantityCounter";
 
 interface ItemCardProps extends ClothingProduct {
+  mode: CardMode;
   remainQuantity: number;
-  handleAdjustQuantityCounter: (
+  handleAdjustQuantityCounter?: (
     id: number,
     delta: number,
     quantity: number,
   ) => void;
-  handleAddToCheckout: (
+  handleAddToCheckout?: (
     id: number,
     image: string,
     name: string,
@@ -16,8 +18,8 @@ interface ItemCardProps extends ClothingProduct {
     userQuantity: number,
     price: number,
   ) => void;
-  handleDeleteClothesItem: (id: number) => void;
-  handleEditClothesItem: (id: number) => void;
+  handleDeleteClothesItem?: (id: number) => void;
+  handleEditClothesItem?: (id: number) => void;
 }
 
 export default function ItemCard({
@@ -32,6 +34,7 @@ export default function ItemCard({
   image,
   itemQuantity,
   remainQuantity,
+  mode,
   handleAdjustQuantityCounter,
   handleAddToCheckout,
   handleDeleteClothesItem,
@@ -53,33 +56,31 @@ export default function ItemCard({
         <b>Quantity:</b> {remainQuantity}
       </p>
       <br />
-      <div>
-        <AdjustQuantityCounter
-          userQuantity={itemQuantity}
-          quantity={remainQuantity}
-          id={id}
-          handleAdjustQuantityCounter={handleAdjustQuantityCounter}
-        />
-        <br />
-        <button
-          onClick={() =>
-            handleAddToCheckout(
-              id,
-              image,
-              name,
-              remainQuantity,
-              itemQuantity,
-              price,
-            )
-          }
-          disabled={remainQuantity <= 0 || itemQuantity <= 0}
-        >
-          {remainQuantity > 0 ? `Add to Checkout` : `Out of Stock`}
-        </button>
-        <br />
-        <button onClick={() => handleEditClothesItem(id)}>Edit</button>
-        <button onClick={() => handleDeleteClothesItem(id)}>Delete</button>
-      </div>
+      {mode === "customer" && handleAdjustQuantityCounter &&
+        handleAddToCheckout && (
+          <div>
+            <AdjustQuantityCounter
+              userQuantity={itemQuantity}
+              quantity={remainQuantity}
+              id={id}
+              handleAdjustQuantityCounter={handleAdjustQuantityCounter}
+            />
+            <button
+              onClick={() => handleAddToCheckout(
+                id, image, name, remainQuantity, itemQuantity, price
+              )}
+              disabled={remainQuantity <= 0 || itemQuantity <= 0}
+            >
+              {remainQuantity > 0 ? "Add to Checkout" : "Out of Stock"}
+            </button>
+          </div>
+        )}
+      {mode === "admin" && (
+        <div>
+          <button onClick={() => handleEditClothesItem?.(id)}>Edit</button>
+          <button onClick={() => handleDeleteClothesItem?.(id)}>Delete</button>
+        </div>
+      )}
     </div>
   );
 }
