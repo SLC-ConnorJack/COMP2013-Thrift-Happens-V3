@@ -1,5 +1,5 @@
 import CheckoutCard from "./CheckoutCard";
-import type { CheckoutItem, CheckoutContainerProps } from "./ThriftHappensApp";
+import type { CheckoutItem, CheckoutContainerProps } from "../types/appTypes";
 
 export default function CheckoutContainer({
   checkoutItems,

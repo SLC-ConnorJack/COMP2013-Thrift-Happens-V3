@@ -1,5 +1,5 @@
 import type { ClothingProduct } from "../data/data";
-import type { ItemsContainerProps, ItemsQuantity } from "./ThriftHappensApp";
+import type { ItemsContainerProps, ItemsQuantity } from "../types/appTypes";
 import ItemCard from "./ItemCard";
 
 export default function ItemsContainer({
